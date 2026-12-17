@@ -1,0 +1,21 @@
+# Core PDF & OCR
+PyMuPDF>=1.24.0
+Pillow>=10.0.0
+pytesseract>=0.3.10
+
+# LLM & Configuration
+google-genai>=1.0.0
+python-dotenv>=1.0.0
+pydantic>=2.6.0
+
+# RAG & Vector Search
+faiss-cpu>=1.8.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+
+# Frontend
+streamlit>=1.35.0
+pandas>=2.2.0
+
+# Testing
+pytest>=8.0.0

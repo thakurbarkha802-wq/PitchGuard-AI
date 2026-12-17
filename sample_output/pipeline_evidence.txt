@@ -1,0 +1,30 @@
+Sample PDF: C:\Users\thaku\OneDrive\Documents\pitchGuard-AI\sample_output\sample_pitch_deck.pdf
+Total Pages: 7
+Company: NovaPulse AI
+Extraction Mode: local_fallback (local-regex-parser)
+Metrics Extracted: 18
+Inconsistencies Flagged: 12
+
+--- RAG + FAISS Retrieval Evidence ---
+Indexed Chunks: 7 | Embedding: local_hashing
+
+Q: What is the funding ask and valuation?
+Mode: local_extractive | Retrieved Pages: [1, 3, 4, 6]
+A: Based on the most relevant slides retrieved from the pitch deck:
+
+- **Page 6** (score 0.44): Slide 6 · Funding Ask & Use of Funds NovaPulse AI (Fictional Sample) · Slide 6 of 7 Funding Ask: $4.5M Seed Round Valuation: $28M post-money valuation 50% Engineering & AI R&D, 35% Go-To-Market, 15% Operations
+- **Page 3** (score 0.06): Slide 3 · Traction & Growth NovaPulse AI (Fictional Sample) · Slide 3 of 7 FY2025 Revenue: $1.8M ARR: $2.4M (Q4 2025) 12,000 active users across 180 organizations 180% YoY growth in platform adoption
+
+Q: What are the CAC, LTV, and payback metrics?
+Mode: local_extractive | Retrieved Pages: [1, 2, 3, 4]
+A: Based on the most relevant slides retrieved from the pitch deck:
+
+- **Page 4** (score 0.15): Slide 4 · Customer & Unit Economics NovaPulse AI (Fictional Sample) · Slide 4 of 7 420 paying customers on annual or monthly plans MRR: $165K (December 2025) CAC: $1,200 LTV: $14,400 Payback period: 7 months
+- **Page 3** (score 0.05): Slide 3 · Traction & Growth NovaPulse AI (Fictional Sample) · Slide 3 of 7 FY2025 Revenue: $1.8M ARR: $2.4M (Q4 2025) 12,000 active users across 180 organizations 180% YoY growth in platform adoption
+
+Q: What revenue and ARR figures are reported?
+Mode: local_extractive | Retrieved Pages: [3, 5, 6, 7]
+A: Based on the most relevant slides retrieved from the pitch deck:
+
+- **Page 5** (score 0.11): Slide 5 · Financial Summary NovaPulse AI (Fictional Sample) · Slide 5 of 7 FY2025 Revenue: $2.2M ARR: $2.9M (LTM) YoY growth: 140% in 2025 Gross margin: 82%
+- **Page 3** (score 0.09): Slide 3 · Traction & Growth NovaPulse AI (Fictional Sample) · Slide 3 of 7 FY2025 Revenue: $1.8M ARR: $2.4M (Q4 2025) 12,000 active users across 180 organizations 180% YoY growth in platform adoption

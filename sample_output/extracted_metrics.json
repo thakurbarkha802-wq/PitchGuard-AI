@@ -1,0 +1,585 @@
+{
+  "filename": "sample_pitch_deck.pdf",
+  "total_pages": 7,
+  "extraction": {
+    "company_name": "NovaPulse AI",
+    "extraction_mode": "local_fallback",
+    "model_used": "local-regex-parser",
+    "metrics": [
+      {
+        "category": "company_name",
+        "metric_name": "Company Name",
+        "value": "NovaPulse AI",
+        "numeric_value": null,
+        "unit_currency": null,
+        "reporting_period": null,
+        "source_page": 1,
+        "supporting_text": "Company: NovaPulse AI",
+        "confidence": "high"
+      },
+      {
+        "category": "funding_ask",
+        "metric_name": "Funding Ask",
+        "value": "$3.0M",
+        "numeric_value": 3000000.0,
+        "unit_currency": "USD",
+        "reporting_period": null,
+        "source_page": 1,
+        "supporting_text": "Seed Round: Raising $3.0M at $20M pre-money valuation",
+        "confidence": "high"
+      },
+      {
+        "category": "valuation",
+        "metric_name": "Valuation",
+        "value": "$20M",
+        "numeric_value": 20000000.0,
+        "unit_currency": "USD",
+        "reporting_period": null,
+        "source_page": 1,
+        "supporting_text": "Seed Round: Raising $3.0M at $20M pre-money valuation",
+        "confidence": "high"
+      },
+      {
+        "category": "revenue",
+        "metric_name": "Revenue",
+        "value": "$1.8M",
+        "numeric_value": 1800000.0,
+        "unit_currency": "USD",
+        "reporting_period": "FY2025",
+        "source_page": 3,
+        "supporting_text": "FY2025 Revenue: $1.8M",
+        "confidence": "high"
+      },
+      {
+        "category": "arr",
+        "metric_name": "Annual Recurring Revenue (ARR)",
+        "value": "$2.4M",
+        "numeric_value": 2400000.0,
+        "unit_currency": "USD",
+        "reporting_period": "Q4 2025",
+        "source_page": 3,
+        "supporting_text": "ARR: $2.4M (Q4 2025)",
+        "confidence": "high"
+      },
+      {
+        "category": "users_customers",
+        "metric_name": "Users / Customers",
+        "value": "12,000 active users",
+        "numeric_value": 12000.0,
+        "unit_currency": "active users",
+        "reporting_period": null,
+        "source_page": 3,
+        "supporting_text": "12,000 active users across 180 organizations",
+        "confidence": "high"
+      },
+      {
+        "category": "growth_rate",
+        "metric_name": "Growth Rate",
+        "value": "180%",
+        "numeric_value": 180.0,
+        "unit_currency": "%",
+        "reporting_period": "YoY",
+        "source_page": 3,
+        "supporting_text": "180% YoY growth in platform adoption",
+        "confidence": "high"
+      },
+      {
+        "category": "users_customers",
+        "metric_name": "Users / Customers",
+        "value": "420 paying customers",
+        "numeric_value": 420.0,
+        "unit_currency": "paying customers",
+        "reporting_period": "annual",
+        "source_page": 4,
+        "supporting_text": "420 paying customers on annual or monthly plans",
+        "confidence": "high"
+      },
+      {
+        "category": "mrr",
+        "metric_name": "Monthly Recurring Revenue (MRR)",
+        "value": "$165K",
+        "numeric_value": 165000.0,
+        "unit_currency": "USD",
+        "reporting_period": "2025",
+        "source_page": 4,
+        "supporting_text": "MRR: $165K (December 2025)",
+        "confidence": "high"
+      },
+      {
+        "category": "cac_ltv",
+        "metric_name": "Customer Acquisition Cost (CAC)",
+        "value": "$1,200",
+        "numeric_value": 1200.0,
+        "unit_currency": "USD",
+        "reporting_period": null,
+        "source_page": 4,
+        "supporting_text": "CAC: $1,200",
+        "confidence": "high"
+      },
+      {
+        "category": "cac_ltv",
+        "metric_name": "Customer Lifetime Value (LTV)",
+        "value": "$14,400",
+        "numeric_value": 14400.0,
+        "unit_currency": "USD",
+        "reporting_period": null,
+        "source_page": 4,
+        "supporting_text": "LTV: $14,400",
+        "confidence": "high"
+      },
+      {
+        "category": "cac_ltv",
+        "metric_name": "CAC Payback Period",
+        "value": "7 months",
+        "numeric_value": 7.0,
+        "unit_currency": "months",
+        "reporting_period": null,
+        "source_page": 4,
+        "supporting_text": "Payback period: 7 months",
+        "confidence": "medium"
+      },
+      {
+        "category": "revenue",
+        "metric_name": "Revenue",
+        "value": "$2.2M",
+        "numeric_value": 2200000.0,
+        "unit_currency": "USD",
+        "reporting_period": "FY2025",
+        "source_page": 5,
+        "supporting_text": "FY2025 Revenue: $2.2M",
+        "confidence": "high"
+      },
+      {
+        "category": "arr",
+        "metric_name": "Annual Recurring Revenue (ARR)",
+        "value": "$2.9M",
+        "numeric_value": 2900000.0,
+        "unit_currency": "USD",
+        "reporting_period": "LTM",
+        "source_page": 5,
+        "supporting_text": "ARR: $2.9M (LTM)",
+        "confidence": "high"
+      },
+      {
+        "category": "growth_rate",
+        "metric_name": "Growth Rate",
+        "value": "140%",
+        "numeric_value": 140.0,
+        "unit_currency": "%",
+        "reporting_period": "YoY",
+        "source_page": 5,
+        "supporting_text": "YoY growth: 140% in 2025",
+        "confidence": "high"
+      },
+      {
+        "category": "funding_ask",
+        "metric_name": "Funding Ask",
+        "value": "$4.5M",
+        "numeric_value": 4500000.0,
+        "unit_currency": "USD",
+        "reporting_period": null,
+        "source_page": 6,
+        "supporting_text": "Funding Ask: $4.5M Seed Round",
+        "confidence": "high"
+      },
+      {
+        "category": "valuation",
+        "metric_name": "Valuation",
+        "value": "$28M",
+        "numeric_value": 28000000.0,
+        "unit_currency": "USD",
+        "reporting_period": null,
+        "source_page": 6,
+        "supporting_text": "Valuation: $28M post-money valuation",
+        "confidence": "high"
+      },
+      {
+        "category": "revenue",
+        "metric_name": "Revenue",
+        "value": "$3.1M",
+        "numeric_value": 3100000.0,
+        "unit_currency": "USD",
+        "reporting_period": null,
+        "source_page": 7,
+        "supporting_text": "Revenue: ~$3.1M projected pipeline",
+        "confidence": "high"
+      }
+    ],
+    "notes": [
+      "GEMINI_API_KEY not configured; using local deterministic fallback.",
+      "Extracted using local deterministic parser (no external LLM call made)."
+    ]
+  },
+  "inconsistencies": [
+    {
+      "id": "INC-001",
+      "category": "Conflicting Revenue Figures",
+      "severity": "HIGH",
+      "summary": "Revenue values differ across slides: $1.8M (Page 3, FY2025), $2.2M (Page 5, FY2025), $3.1M (Page 7, period unspecified).",
+      "explanation": "Different revenue figures appear across slides and require verification. This may reflect different reporting periods (e.g., LTM vs. full-year), recognized vs. contracted revenue, or an un-updated slide.",
+      "source_pages": [
+        3,
+        5,
+        7
+      ],
+      "conflicting_values": [
+        {
+          "metric_name": "Revenue",
+          "value": "$1.8M",
+          "numeric_value": 1800000.0,
+          "unit_currency": "USD",
+          "reporting_period": "FY2025",
+          "source_page": 3,
+          "supporting_text": "FY2025 Revenue: $1.8M"
+        },
+        {
+          "metric_name": "Revenue",
+          "value": "$2.2M",
+          "numeric_value": 2200000.0,
+          "unit_currency": "USD",
+          "reporting_period": "FY2025",
+          "source_page": 5,
+          "supporting_text": "FY2025 Revenue: $2.2M"
+        },
+        {
+          "metric_name": "Revenue",
+          "value": "$3.1M",
+          "numeric_value": 3100000.0,
+          "unit_currency": "USD",
+          "reporting_period": "Unspecified",
+          "source_page": 7,
+          "supporting_text": "Revenue: ~$3.1M projected pipeline"
+        }
+      ]
+    },
+    {
+      "id": "INC-002",
+      "category": "Conflicting Revenue Figures",
+      "severity": "MEDIUM",
+      "summary": "ARR values differ across slides: $2.4M (Page 3, Q4 2025), $2.9M (Page 5, LTM).",
+      "explanation": "ARR figures differ across slides and require verification. Differences may stem from point-in-time run-rate vs. year-end ARR, or inclusion/exclusion of pending renewals.",
+      "source_pages": [
+        3,
+        5
+      ],
+      "conflicting_values": [
+        {
+          "metric_name": "Annual Recurring Revenue (ARR)",
+          "value": "$2.4M",
+          "numeric_value": 2400000.0,
+          "unit_currency": "USD",
+          "reporting_period": "Q4 2025",
+          "source_page": 3,
+          "supporting_text": "ARR: $2.4M (Q4 2025)"
+        },
+        {
+          "metric_name": "Annual Recurring Revenue (ARR)",
+          "value": "$2.9M",
+          "numeric_value": 2900000.0,
+          "unit_currency": "USD",
+          "reporting_period": "LTM",
+          "source_page": 5,
+          "supporting_text": "ARR: $2.9M (LTM)"
+        }
+      ]
+    },
+    {
+      "id": "INC-003",
+      "category": "Conflicting Revenue Figures",
+      "severity": "MEDIUM",
+      "summary": "Annualized MRR ($1,980,000 from $165K/mo on Page 4) differs from stated ARR ($2.4M on Page 3).",
+      "explanation": "Annualizing the stated MRR does not match the stated ARR and requires verification. This can occur if MRR and ARR were measured in different months, or if ARR includes annual-only contracts or committed expansion not yet reflected in MRR.",
+      "source_pages": [
+        3,
+        4
+      ],
+      "conflicting_values": [
+        {
+          "metric_name": "Monthly Recurring Revenue (MRR)",
+          "value": "$165K",
+          "numeric_value": 165000.0,
+          "unit_currency": "USD",
+          "reporting_period": "2025",
+          "source_page": 4,
+          "supporting_text": "MRR: $165K (December 2025)"
+        },
+        {
+          "metric_name": "Annual Recurring Revenue (ARR)",
+          "value": "$2.4M",
+          "numeric_value": 2400000.0,
+          "unit_currency": "USD",
+          "reporting_period": "Q4 2025",
+          "source_page": 3,
+          "supporting_text": "ARR: $2.4M (Q4 2025)"
+        }
+      ]
+    },
+    {
+      "id": "INC-004",
+      "category": "Conflicting Revenue Figures",
+      "severity": "HIGH",
+      "summary": "Annualized MRR ($1,980,000 from $165K/mo on Page 4) differs from stated ARR ($2.9M on Page 5).",
+      "explanation": "Annualizing the stated MRR does not match the stated ARR and requires verification. This can occur if MRR and ARR were measured in different months, or if ARR includes annual-only contracts or committed expansion not yet reflected in MRR.",
+      "source_pages": [
+        4,
+        5
+      ],
+      "conflicting_values": [
+        {
+          "metric_name": "Monthly Recurring Revenue (MRR)",
+          "value": "$165K",
+          "numeric_value": 165000.0,
+          "unit_currency": "USD",
+          "reporting_period": "2025",
+          "source_page": 4,
+          "supporting_text": "MRR: $165K (December 2025)"
+        },
+        {
+          "metric_name": "Annual Recurring Revenue (ARR)",
+          "value": "$2.9M",
+          "numeric_value": 2900000.0,
+          "unit_currency": "USD",
+          "reporting_period": "LTM",
+          "source_page": 5,
+          "supporting_text": "ARR: $2.9M (LTM)"
+        }
+      ]
+    },
+    {
+      "id": "INC-005",
+      "category": "Different User Counts",
+      "severity": "HIGH",
+      "summary": "User / Customer Count values differ across slides: 12,000 active users (Page 3, period unspecified), 420 paying customers (Page 4, annual).",
+      "explanation": "User or customer counts vary across slides and require verification. This may reflect a distinction between total registered users, monthly active users (MAU), and paying customers, or measurements taken at different dates.",
+      "source_pages": [
+        3,
+        4
+      ],
+      "conflicting_values": [
+        {
+          "metric_name": "Users / Customers",
+          "value": "12,000 active users",
+          "numeric_value": 12000.0,
+          "unit_currency": "active users",
+          "reporting_period": "Unspecified",
+          "source_page": 3,
+          "supporting_text": "12,000 active users across 180 organizations"
+        },
+        {
+          "metric_name": "Users / Customers",
+          "value": "420 paying customers",
+          "numeric_value": 420.0,
+          "unit_currency": "paying customers",
+          "reporting_period": "annual",
+          "source_page": 4,
+          "supporting_text": "420 paying customers on annual or monthly plans"
+        }
+      ]
+    },
+    {
+      "id": "INC-006",
+      "category": "Inconsistent Growth Percentages",
+      "severity": "HIGH",
+      "summary": "Growth Rate values differ across slides: 180% (Page 3, YoY), 140% (Page 5, YoY).",
+      "explanation": "Growth percentages differ across slides and require verification. Differences may result from comparing YoY vs. MoM growth, revenue growth vs. user growth, or historical vs. projected rates.",
+      "source_pages": [
+        3,
+        5
+      ],
+      "conflicting_values": [
+        {
+          "metric_name": "Growth Rate",
+          "value": "180%",
+          "numeric_value": 180.0,
+          "unit_currency": "%",
+          "reporting_period": "YoY",
+          "source_page": 3,
+          "supporting_text": "180% YoY growth in platform adoption"
+        },
+        {
+          "metric_name": "Growth Rate",
+          "value": "140%",
+          "numeric_value": 140.0,
+          "unit_currency": "%",
+          "reporting_period": "YoY",
+          "source_page": 5,
+          "supporting_text": "YoY growth: 140% in 2025"
+        }
+      ]
+    },
+    {
+      "id": "INC-007",
+      "category": "Funding Ask Mismatch",
+      "severity": "HIGH",
+      "summary": "Funding Ask values differ across slides: $3.0M (Page 1, period unspecified), $4.5M (Page 6, period unspecified).",
+      "explanation": "The stated funding ask differs across slides and requires verification. This could indicate an un-updated target round size, inclusion of a greenshoe/oversubscription buffer, or a distinction between total round size and remaining allocation.",
+      "source_pages": [
+        1,
+        6
+      ],
+      "conflicting_values": [
+        {
+          "metric_name": "Funding Ask",
+          "value": "$3.0M",
+          "numeric_value": 3000000.0,
+          "unit_currency": "USD",
+          "reporting_period": "Unspecified",
+          "source_page": 1,
+          "supporting_text": "Seed Round: Raising $3.0M at $20M pre-money valuation"
+        },
+        {
+          "metric_name": "Funding Ask",
+          "value": "$4.5M",
+          "numeric_value": 4500000.0,
+          "unit_currency": "USD",
+          "reporting_period": "Unspecified",
+          "source_page": 6,
+          "supporting_text": "Funding Ask: $4.5M Seed Round"
+        }
+      ]
+    },
+    {
+      "id": "INC-008",
+      "category": "Different Reporting Periods",
+      "severity": "MEDIUM",
+      "summary": "Revenue metrics reference different or unspecified reporting periods: FY2025, UNSPECIFIED.",
+      "explanation": "Comparing figures from different or unspecified reporting periods can create apparent discrepancies. Please verify the exact cut-off dates and time windows for each slide.",
+      "source_pages": [
+        3,
+        5,
+        7
+      ],
+      "conflicting_values": [
+        {
+          "metric_name": "Revenue",
+          "value": "$1.8M",
+          "numeric_value": 1800000.0,
+          "unit_currency": "USD",
+          "reporting_period": "FY2025",
+          "source_page": 3,
+          "supporting_text": "FY2025 Revenue: $1.8M"
+        },
+        {
+          "metric_name": "Revenue",
+          "value": "$2.2M",
+          "numeric_value": 2200000.0,
+          "unit_currency": "USD",
+          "reporting_period": "FY2025",
+          "source_page": 5,
+          "supporting_text": "FY2025 Revenue: $2.2M"
+        },
+        {
+          "metric_name": "Revenue",
+          "value": "$3.1M",
+          "numeric_value": 3100000.0,
+          "unit_currency": "USD",
+          "reporting_period": "Unspecified",
+          "source_page": 7,
+          "supporting_text": "Revenue: ~$3.1M projected pipeline"
+        }
+      ]
+    },
+    {
+      "id": "INC-009",
+      "category": "Different Reporting Periods",
+      "severity": "MEDIUM",
+      "summary": "ARR metrics reference different or unspecified reporting periods: LTM, Q4 2025.",
+      "explanation": "Comparing figures from different or unspecified reporting periods can create apparent discrepancies. Please verify the exact cut-off dates and time windows for each slide.",
+      "source_pages": [
+        3,
+        5
+      ],
+      "conflicting_values": [
+        {
+          "metric_name": "Annual Recurring Revenue (ARR)",
+          "value": "$2.4M",
+          "numeric_value": 2400000.0,
+          "unit_currency": "USD",
+          "reporting_period": "Q4 2025",
+          "source_page": 3,
+          "supporting_text": "ARR: $2.4M (Q4 2025)"
+        },
+        {
+          "metric_name": "Annual Recurring Revenue (ARR)",
+          "value": "$2.9M",
+          "numeric_value": 2900000.0,
+          "unit_currency": "USD",
+          "reporting_period": "LTM",
+          "source_page": 5,
+          "supporting_text": "ARR: $2.9M (LTM)"
+        }
+      ]
+    },
+    {
+      "id": "INC-010",
+      "category": "Different Reporting Periods",
+      "severity": "MEDIUM",
+      "summary": "Users / Customers metrics reference different or unspecified reporting periods: ANNUAL, UNSPECIFIED.",
+      "explanation": "Comparing figures from different or unspecified reporting periods can create apparent discrepancies. Please verify the exact cut-off dates and time windows for each slide.",
+      "source_pages": [
+        3,
+        4
+      ],
+      "conflicting_values": [
+        {
+          "metric_name": "Users / Customers",
+          "value": "12,000 active users",
+          "numeric_value": 12000.0,
+          "unit_currency": "active users",
+          "reporting_period": "Unspecified",
+          "source_page": 3,
+          "supporting_text": "12,000 active users across 180 organizations"
+        },
+        {
+          "metric_name": "Users / Customers",
+          "value": "420 paying customers",
+          "numeric_value": 420.0,
+          "unit_currency": "paying customers",
+          "reporting_period": "annual",
+          "source_page": 4,
+          "supporting_text": "420 paying customers on annual or monthly plans"
+        }
+      ]
+    },
+    {
+      "id": "INC-011",
+      "category": "Unsupported or Ambiguous Figures",
+      "severity": "LOW",
+      "summary": "Revenue ($3.1M) on Page 7 needs clarification (missing reporting period, uses approximate or forward-looking qualifier).",
+      "explanation": "This figure lacks complete context or uses approximate/projected phrasing. Verify the underlying methodology, baseline, and exact reporting window with the founders.",
+      "source_pages": [
+        7
+      ],
+      "conflicting_values": [
+        {
+          "metric_name": "Revenue",
+          "value": "$3.1M",
+          "numeric_value": 3100000.0,
+          "unit_currency": "USD",
+          "reporting_period": "Unspecified",
+          "source_page": 7,
+          "supporting_text": "Revenue: ~$3.1M projected pipeline"
+        }
+      ]
+    },
+    {
+      "id": "INC-012",
+      "category": "Unsupported or Ambiguous Figures",
+      "severity": "LOW",
+      "summary": "Qualitative or unquantified claim on Page 2: \"10x faster anomaly detection than legacy monitoring tools.\"",
+      "explanation": "This statement makes a strong performance or market claim without accompanying supporting data in the slide text. Request supporting benchmarks or customer evidence.",
+      "source_pages": [
+        2
+      ],
+      "conflicting_values": [
+        {
+          "metric_name": "Qualitative Claim",
+          "value": "10x faster anomaly detection than legacy monitoring tools.",
+          "source_page": 2,
+          "supporting_text": "10x faster anomaly detection than legacy monitoring tools."
+        }
+      ]
+    }
+  ],
+  "document_warnings": []
+}
