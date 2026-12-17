@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import re
 from pathlib import Path
 from typing import Union
 
@@ -20,6 +21,30 @@ except ImportError:  # pragma: no cover
 
 class PDFProcessingError(Exception):
     """Raised when a PDF cannot be opened or is invalid."""
+
+
+_SPACED_WORD_RE = re.compile(
+    r"(?<![A-Za-z0-9])([A-Za-z](?: [A-Za-z]){2,})(?![A-Za-z0-9])"
+)
+_SPACED_HYPHEN_PREFIX_RE = re.compile(
+    r"(?<![A-Za-z0-9])([A-Z](?: [A-Z])+) - ([A-Z]{2,}|[A-Z](?: [A-Z]){2,})"
+)
+
+
+def _normalize_spaced_text(text: str) -> str:
+    """Collapse artificial single-letter spacing (e.g. 'D E V E L O P') from designed PDFs."""
+    if not text:
+        return text
+
+    cleaned_lines: list[str] = []
+    for line in text.splitlines():
+        normalized = _SPACED_WORD_RE.sub(lambda m: m.group(1).replace(" ", ""), line)
+        normalized = _SPACED_HYPHEN_PREFIX_RE.sub(
+            lambda m: f"{m.group(1).replace(' ', '')}-{m.group(2).replace(' ', '')}",
+            normalized,
+        )
+        cleaned_lines.append(normalized)
+    return "\n".join(cleaned_lines)
 
 
 def _try_ocr_page(page: fitz.Page, tesseract_cmd: str | None = None) -> tuple[str, str | None]:
@@ -91,7 +116,7 @@ def extract_pdf_pages(
         for idx in range(doc.page_count):
             page_num = idx + 1
             page = doc.load_page(idx)
-            raw_text = (page.get_text("text") or "").strip()
+            raw_text = _normalize_spaced_text((page.get_text("text") or "").strip())
             is_ocr = False
             ocr_note: str | None = None
 

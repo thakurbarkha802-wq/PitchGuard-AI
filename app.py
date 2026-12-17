@@ -23,344 +23,6 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Lightweight CSS-only obsidian glassmorphism, motion graphics & clipping fix
-st.html(
-    """
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-html, body, [class*="css"] {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-#MainMenu { visibility: hidden; }
-footer { visibility: hidden; }
-[data-testid="stDeployButton"] { display: none; }
-
-/* Keep header transparent & intact so sidebar toggle works and headings never clip */
-header[data-testid="stHeader"] {
-    background: transparent !important;
-    height: 3rem !important;
-}
-
-.block-container {
-    padding-top: 2.75rem !important;
-    padding-bottom: 3rem !important;
-    max-width: 1280px;
-}
-
-/* Animations */
-@keyframes ambientDrift {
-    0%   { transform: translate(-6%, -6%) scale(1); opacity: 0.7; }
-    50%  { transform: translate(6%, 4%) scale(1.08); opacity: 0.95; }
-    100% { transform: translate(-6%, -6%) scale(1); opacity: 0.7; }
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes pulseDot {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50%      { transform: scale(1.35); opacity: 0.6; }
-}
-
-/* Hero & Page Header with subtle animated ambient glow */
-.pg-hero {
-    position: relative;
-    overflow: hidden;
-    background: rgba(17, 24, 39, 0.72);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-top: 2px solid rgba(59, 130, 246, 0.65);
-    border-radius: 14px;
-    padding: 2rem 2.25rem;
-    margin-bottom: 1.5rem;
-    animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-.pg-hero::before {
-    content: "";
-    position: absolute;
-    inset: -40%;
-    background: radial-gradient(circle at 30% 40%, rgba(59, 130, 246, 0.16), transparent 52%),
-                radial-gradient(circle at 75% 60%, rgba(16, 185, 129, 0.12), transparent 50%);
-    animation: ambientDrift 14s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 0;
-}
-.pg-hero > * {
-    position: relative;
-    z-index: 1;
-}
-
-.pg-brand-title {
-    font-size: 1.95rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    margin: 0 0 0.5rem 0;
-    background: linear-gradient(90deg, #F9FAFB 0%, #93C5FD 55%, #6EE7B7 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-.pg-hero-sub {
-    font-size: 0.98rem;
-    color: #9CA3AF;
-    margin: 0;
-    line-height: 1.6;
-}
-
-/* Custom section header (avoids Markdown # anchor jump & clipping) */
-.pg-section-header {
-    position: relative;
-    overflow: hidden;
-    background: rgba(17, 24, 39, 0.68);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: 1rem 1.35rem;
-    margin-bottom: 1.15rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-}
-.pg-section-header::before {
-    content: "";
-    position: absolute;
-    inset: -50%;
-    background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.14), transparent 55%);
-    animation: ambientDrift 16s ease-in-out infinite;
-    pointer-events: none;
-}
-.pg-section-title {
-    position: relative;
-    z-index: 1;
-    font-size: 1.3rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    background: linear-gradient(90deg, #F9FAFB 0%, #93C5FD 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-.pg-section-meta {
-    position: relative;
-    z-index: 1;
-    font-size: 0.84rem;
-    color: #9CA3AF;
-}
-
-/* Glassmorphic KPI & Feature Cards */
-.pg-kpi-card, .pg-feature-card, .pg-card {
-    background: rgba(17, 24, 39, 0.72);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-top: 2px solid rgba(59, 130, 246, 0.42);
-    border-radius: 12px;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.pg-kpi-card:hover, .pg-feature-card:hover, .pg-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(56, 189, 248, 0.45);
-    box-shadow: 0 12px 28px -8px rgba(59, 130, 246, 0.22);
-}
-
-.pg-kpi-card {
-    padding: 1rem 1.15rem;
-    animation: fadeInUp 0.42s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-.pg-delay-1 { animation-delay: 0.05s; }
-.pg-delay-2 { animation-delay: 0.10s; }
-.pg-delay-3 { animation-delay: 0.15s; }
-.pg-delay-4 { animation-delay: 0.20s; }
-
-.pg-feature-card {
-    padding: 1.25rem 1.35rem;
-    height: 100%;
-    animation: fadeInUp 0.42s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-.pg-feature-title {
-    font-size: 1.02rem;
-    font-weight: 600;
-    color: #F9FAFB;
-    margin: 0 0 0.45rem 0;
-}
-.pg-feature-desc {
-    font-size: 0.89rem;
-    color: #9CA3AF;
-    margin: 0;
-    line-height: 1.55;
-}
-
-.pg-kpi-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #9CA3AF;
-    margin-bottom: 0.35rem;
-}
-.pg-kpi-value {
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: #F9FAFB;
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.pg-kpi-sub {
-    font-size: 0.79rem;
-    color: #9CA3AF;
-    margin-top: 0.28rem;
-}
-
-/* Inconsistency Cards */
-.pg-card {
-    padding: 1.15rem 1.3rem;
-    margin-bottom: 0.95rem;
-    animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-
-.pg-badge {
-    display: inline-block;
-    padding: 0.18rem 0.65rem;
-    border-radius: 9999px;
-    font-size: 0.73rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    vertical-align: middle;
-}
-.pg-badge-HIGH {
-    background: rgba(239, 68, 68, 0.16);
-    color: #FCA5A5;
-    border: 1px solid rgba(239, 68, 68, 0.45);
-}
-.pg-badge-MEDIUM {
-    background: rgba(245, 158, 11, 0.16);
-    color: #FCD34D;
-    border: 1px solid rgba(245, 158, 11, 0.45);
-}
-.pg-badge-LOW {
-    background: rgba(59, 130, 246, 0.16);
-    color: #93C5FD;
-    border: 1px solid rgba(59, 130, 246, 0.45);
-}
-
-.pg-page-chip {
-    display: inline-block;
-    padding: 0.14rem 0.55rem;
-    margin-right: 0.35rem;
-    margin-top: 0.25rem;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    background: rgba(255, 255, 255, 0.06);
-    color: #D1D5DB;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.pg-inc-header {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.5rem;
-}
-.pg-inc-title {
-    font-size: 1.02rem;
-    font-weight: 600;
-    color: #F9FAFB;
-}
-.pg-inc-summary {
-    font-size: 0.93rem;
-    color: #E5E7EB;
-    margin: 0.4rem 0 0.55rem 0;
-    line-height: 1.55;
-}
-.pg-inc-note {
-    font-size: 0.85rem;
-    color: #9CA3AF;
-    background: rgba(255, 255, 255, 0.03);
-    border-left: 3px solid #3B82F6;
-    padding: 0.55rem 0.8rem;
-    border-radius: 0 6px 6px 0;
-    margin-top: 0.6rem;
-    line-height: 1.45;
-}
-
-/* Sidebar Live Status Pill + Pulsing Dot */
-.pg-status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.22rem 0.65rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-.pg-status-gemini {
-    background: rgba(16, 185, 129, 0.14);
-    color: #6EE7B7;
-    border: 1px solid rgba(16, 185, 129, 0.35);
-}
-.pg-status-local {
-    background: rgba(245, 158, 11, 0.14);
-    color: #FCD34D;
-    border: 1px solid rgba(245, 158, 11, 0.35);
-}
-.pg-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    animation: pulseDot 2s ease-in-out infinite;
-}
-.pg-dot-green { background: #10B981; box-shadow: 0 0 6px #10B981; }
-.pg-dot-amber { background: #F59E0B; box-shadow: 0 0 6px #F59E0B; }
-
-/* Pill-styled Tabs & Polished Download Buttons */
-.stTabs [data-baseweb="tab-list"] {
-    gap: 0.45rem;
-    background: rgba(17, 24, 39, 0.55);
-    padding: 0.35rem;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-}
-.stTabs [data-baseweb="tab"] {
-    border-radius: 8px;
-    padding: 0.45rem 0.95rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-.stTabs [aria-selected="true"] {
-    background: rgba(59, 130, 246, 0.2) !important;
-    color: #93C5FD !important;
-}
-
-[data-testid="stDownloadButton"] button {
-    border: 1px solid rgba(59, 130, 246, 0.35) !important;
-    background: rgba(17, 24, 39, 0.8) !important;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-[data-testid="stDownloadButton"] button:hover {
-    transform: translateY(-2px);
-    border-color: rgba(56, 189, 248, 0.65) !important;
-    box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.3) !important;
-}
-</style>
-"""
-)
-
 settings = get_settings()
 
 # Initialize session state cleanly
@@ -368,6 +30,8 @@ if "chat_history" not in st.session_state:
     st.session_state["chat_history"] = []
 if "pending_question" not in st.session_state:
     st.session_state["pending_question"] = None
+if "dark_mode" not in st.session_state:
+    st.session_state["dark_mode"] = False
 
 
 def _validate_pdf_upload(name: str, raw_bytes: bytes) -> str | None:
@@ -393,9 +57,54 @@ def _set_active_pdf(name: str, raw_bytes: bytes, force_local_flag: bool) -> None
         st.session_state.pop("analysis_bundle", None)
 
 
+def _render_notice(text: str, kind: str = "info", title: str | None = None) -> None:
+    """Render a theme-adaptive notice box using CSS variables (never white-on-white)."""
+    accent_map = {
+        "warning": ("#F59E0B", "⚠️"),
+        "info": ("#3B82F6", "ℹ️"),
+        "error": ("#EF4444", "⛔"),
+        "success": ("#10B981", "✅"),
+    }
+    border_color, icon = accent_map.get(kind, ("#3B82F6", "ℹ️"))
+    title_html = (
+        f'<div style="font-size: 0.94rem; font-weight: 600; color: var(--pg-text); margin-bottom: 0.2rem;">'
+        f"{icon} {html.escape(title)}</div>"
+        if title
+        else ""
+    )
+    body_prefix = "" if title else f"{icon} "
+    st.html(
+        f"""
+        <div style="
+            background: var(--pg-card-bg);
+            backdrop-filter: blur(var(--pg-card-blur));
+            -webkit-backdrop-filter: blur(var(--pg-card-blur));
+            border: 1px solid var(--pg-card-border);
+            border-left: 4px solid {border_color};
+            box-shadow: var(--pg-card-shadow);
+            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+            margin: 0.4rem 0;
+            color: var(--pg-text);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        ">
+            {title_html}
+            <div style="color: var(--pg-text);">{body_prefix}{html.escape(text)}</div>
+        </div>
+        """
+    )
+
+
 with st.sidebar:
     st.markdown("### 🛡️ PitchGuard AI")
     st.caption("Automated VC pitch deck verification & due-diligence copilot.")
+
+    dark_mode = st.toggle(
+        "Dark Mode",
+        key="dark_mode",
+        help="Switch between frosted off-white Light theme and obsidian Dark theme.",
+    )
     st.divider()
 
     uploaded_file = st.file_uploader(
@@ -438,13 +147,703 @@ with st.sidebar:
     st.html(
         f"""
         <div style="display:flex; flex-direction:column; gap:0.45rem; margin-top:0.25rem;">
-            <div><span style="color:#9CA3AF; font-size:0.8rem;">Extraction:</span> {mode_html}</div>
-            <div><span style="color:#9CA3AF; font-size:0.8rem;">Embeddings:</span>
-                <code style="font-size:0.8rem; color:#E5E7EB;">{html.escape(settings.embedding_provider)}</code>
+            <div><span class="pg-muted-label">Extraction:</span> {mode_html}</div>
+            <div><span class="pg-muted-label">Embeddings:</span>
+                <code class="pg-inline-code">{html.escape(settings.embedding_provider)}</code>
             </div>
         </div>
         """
     )
+
+
+# Dynamic CSS Theme Variables (Light Frosted Blue default vs Obsidian Dark)
+if dark_mode:
+    theme_vars = """
+    :root {
+        --pg-bg: #070B14;
+        --pg-sidebar-bg: rgba(17, 24, 39, 0.94);
+        --pg-sidebar-border: rgba(255, 255, 255, 0.08);
+        --pg-card-bg: rgba(17, 24, 39, 0.72);
+        --pg-card-blur: 14px;
+        --pg-card-border: rgba(255, 255, 255, 0.08);
+        --pg-card-top: rgba(59, 130, 246, 0.52);
+        --pg-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        --pg-card-hover-border: rgba(56, 189, 248, 0.45);
+        --pg-card-hover-shadow: 0 12px 28px -8px rgba(59, 130, 246, 0.24);
+        --pg-text: #F9FAFB;
+        --pg-text-secondary: #E5E7EB;
+        --pg-muted: #9CA3AF;
+        --pg-note-bg: rgba(255, 255, 255, 0.03);
+        --pg-chip-bg: rgba(255, 255, 255, 0.06);
+        --pg-chip-text: #D1D5DB;
+        --pg-chip-border: rgba(255, 255, 255, 0.12);
+        --pg-brand-grad: linear-gradient(90deg, #F9FAFB 0%, #93C5FD 55%, #6EE7B7 100%);
+        --pg-sec-grad: linear-gradient(90deg, #F9FAFB 0%, #93C5FD 100%);
+        --pg-orb-1: rgba(59, 130, 246, 0.18);
+        --pg-orb-2: rgba(16, 185, 129, 0.12);
+        --pg-high-bg: rgba(239, 68, 68, 0.16);
+        --pg-high-text: #FCA5A5;
+        --pg-high-border: rgba(239, 68, 68, 0.45);
+        --pg-med-bg: rgba(245, 158, 11, 0.16);
+        --pg-med-text: #FCD34D;
+        --pg-med-border: rgba(245, 158, 11, 0.45);
+        --pg-low-bg: rgba(59, 130, 246, 0.16);
+        --pg-low-text: #93C5FD;
+        --pg-low-border: rgba(59, 130, 246, 0.45);
+        --pg-gemini-bg: rgba(16, 185, 129, 0.14);
+        --pg-gemini-text: #6EE7B7;
+        --pg-gemini-border: rgba(16, 185, 129, 0.35);
+        --pg-local-bg: rgba(245, 158, 11, 0.14);
+        --pg-local-text: #FCD34D;
+        --pg-local-border: rgba(245, 158, 11, 0.35);
+        --pg-tab-bg: rgba(17, 24, 39, 0.55);
+        --pg-tab-active-bg: rgba(59, 130, 246, 0.22);
+        --pg-tab-active-text: #93C5FD;
+        --pg-dl-bg: rgba(17, 24, 39, 0.8);
+        --pg-dl-border: rgba(59, 130, 246, 0.35);
+        --pg-dl-text: #F9FAFB;
+        --pg-code-color: #93C5FD;
+        --pg-surface-elem: rgba(17, 24, 39, 0.72);
+        --pg-surface-subtle: rgba(15, 23, 42, 0.92);
+    }
+    """
+    dark_widget_overrides = """
+/* Dark Mode Native Widget Overrides (when base="light" in config.toml) */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #111827 !important;
+    border: 1px dashed rgba(148, 163, 184, 0.35) !important;
+    color: #E2E8F0 !important;
+}
+[data-testid="stFileUploaderDropzone"] * {
+    color: #E2E8F0 !important;
+}
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+    border: 1px solid rgba(148, 163, 184, 0.3) !important;
+}
+[data-testid="stFileUploader"] section + div,
+[data-testid="stFileUploader"] ul li,
+[data-testid="stFileUploaderFile"] {
+    background: #1E293B !important;
+    color: #F8FAFC !important;
+    border: 1px solid rgba(148, 163, 184, 0.3) !important;
+    border-radius: 8px !important;
+}
+[data-testid="stFileUploader"] ul li *,
+[data-testid="stFileUploaderFile"] *,
+[data-testid="stFileUploaderFileName"],
+[data-testid="stFileUploaderFileData"] {
+    color: #F8FAFC !important;
+    background-color: transparent !important;
+}
+[data-testid="stFileUploader"] section + div small,
+[data-testid="stFileUploaderFile"] small,
+[data-testid="stFileUploaderFileData"] small {
+    color: #94A3B8 !important;
+}
+
+[data-testid="stAlert"],
+.stAlert {
+    background-color: rgba(30, 41, 59, 0.85) !important;
+    border: 1px solid rgba(59, 130, 246, 0.3) !important;
+    color: #F1F5F9 !important;
+    border-radius: 10px !important;
+}
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] strong,
+.stAlert p,
+.stAlert div,
+.stAlert span,
+.stAlert strong {
+    color: #F1F5F9 !important;
+}
+
+[data-testid="stExpander"] {
+    background-color: #111827 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary:hover,
+[data-testid="stExpander"] summary:focus,
+[data-testid="stExpander"] summary[aria-expanded="true"] {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+    border-radius: 10px !important;
+}
+[data-testid="stExpander"] summary * {
+    color: #F8FAFC !important;
+}
+[data-testid="stExpanderDetails"],
+[data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+    background-color: #0F172A !important;
+    color: #E2E8F0 !important;
+}
+[data-testid="stExpanderDetails"] pre,
+[data-testid="stExpanderDetails"] code,
+[data-testid="stExpanderDetails"] p,
+[data-testid="stExpanderDetails"] div {
+    color: #E2E8F0 !important;
+}
+
+[data-testid="stChatMessage"] {
+    background-color: #111827 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #F1F5F9 !important;
+}
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] div,
+[data-testid="stChatMessage"] span,
+[data-testid="stChatMessage"] pre,
+[data-testid="stChatMessage"] code {
+    color: #F1F5F9 !important;
+}
+[data-testid="stChatInput"],
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] textarea {
+    background-color: #0F172A !important;
+    color: #F8FAFC !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+}
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #94A3B8 !important;
+}
+
+[data-testid="stTextInput"] div[data-baseweb="input"],
+[data-testid="stTextInput"] input {
+    background-color: #0F172A !important;
+    color: #F8FAFC !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+}
+[data-testid="stTextInput"] input::placeholder {
+    color: #94A3B8 !important;
+}
+
+[data-testid="stMultiSelect"] div[data-baseweb="select"] > div {
+    background-color: #111827 !important;
+    color: #F8FAFC !important;
+    border-color: rgba(148, 163, 184, 0.28) !important;
+}
+[data-testid="stMultiSelect"] span[data-baseweb="tag"] {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+}
+
+[data-testid="stPills"] button {
+    background-color: #111827 !important;
+    color: #E2E8F0 !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+[data-testid="stDownloadButton"] button,
+[data-testid="stButton"] button:not([kind="primary"]) {
+    background-color: #111827 !important;
+    color: #F8FAFC !important;
+    border: 1px solid rgba(59, 130, 246, 0.35) !important;
+}
+
+[data-testid="stDataFrame"] {
+    background-color: #111827 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stAppViewContainer"] code,
+[data-testid="stAppViewContainer"] pre:not(.pg-slide-pre) {
+    background: rgba(59, 130, 246, 0.16) !important;
+    color: #93C5FD !important;
+    border: 1px solid rgba(59, 130, 246, 0.28) !important;
+    border-radius: 6px !important;
+    padding: 0.1rem 0.4rem !important;
+}
+"""
+else:
+    dark_widget_overrides = ""
+    theme_vars = """
+    :root {
+        --pg-bg: #F8FAFC;
+        --pg-sidebar-bg: rgba(239, 246, 255, 0.88);
+        --pg-sidebar-border: rgba(59, 130, 246, 0.14);
+        --pg-card-bg: rgba(255, 255, 255, 0.68);
+        --pg-card-blur: 18px;
+        --pg-card-border: rgba(59, 130, 246, 0.16);
+        --pg-card-top: rgba(37, 99, 235, 0.55);
+        --pg-card-shadow: 0 8px 30px rgba(37, 99, 235, 0.06);
+        --pg-card-hover-border: rgba(37, 99, 235, 0.42);
+        --pg-card-hover-shadow: 0 14px 32px -8px rgba(37, 99, 235, 0.16);
+        --pg-text: #0F172A;
+        --pg-text-secondary: #1E293B;
+        --pg-muted: #475569;
+        --pg-note-bg: rgba(239, 246, 255, 0.75);
+        --pg-chip-bg: rgba(239, 246, 255, 0.95);
+        --pg-chip-text: #1E3A8A;
+        --pg-chip-border: rgba(59, 130, 246, 0.24);
+        --pg-brand-grad: linear-gradient(90deg, #0F172A 0%, #1D4ED8 55%, #0284C7 100%);
+        --pg-sec-grad: linear-gradient(90deg, #0F172A 0%, #2563EB 100%);
+        --pg-orb-1: rgba(96, 165, 250, 0.22);
+        --pg-orb-2: rgba(147, 197, 253, 0.28);
+        --pg-high-bg: #FEE2E2;
+        --pg-high-text: #B91C1C;
+        --pg-high-border: rgba(220, 38, 38, 0.28);
+        --pg-med-bg: #FEF3C7;
+        --pg-med-text: #B45309;
+        --pg-med-border: rgba(217, 119, 6, 0.28);
+        --pg-low-bg: #DBEAFE;
+        --pg-low-text: #1D4ED8;
+        --pg-low-border: rgba(37, 99, 235, 0.28);
+        --pg-gemini-bg: #D1FAE5;
+        --pg-gemini-text: #047857;
+        --pg-gemini-border: rgba(5, 150, 105, 0.28);
+        --pg-local-bg: #FEF3C7;
+        --pg-local-text: #B45309;
+        --pg-local-border: rgba(217, 119, 6, 0.28);
+        --pg-tab-bg: rgba(239, 246, 255, 0.85);
+        --pg-tab-active-bg: rgba(37, 99, 235, 0.14);
+        --pg-tab-active-text: #1D4ED8;
+        --pg-dl-bg: rgba(255, 255, 255, 0.84);
+        --pg-dl-border: rgba(37, 99, 235, 0.28);
+        --pg-dl-text: #0F172A;
+        --pg-code-color: #1D4ED8;
+        --pg-surface-elem: rgba(255, 255, 255, 0.72);
+        --pg-surface-subtle: rgba(241, 245, 249, 0.85);
+    }
+    """
+
+st.html(
+    f"""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+{theme_vars}
+
+html, body, [class*="css"] {{
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}}
+
+#MainMenu {{ visibility: hidden; }}
+footer {{ visibility: hidden; }}
+[data-testid="stDeployButton"] {{ display: none; }}
+
+/* Keep header transparent & intact so sidebar toggle works and headings never clip */
+header[data-testid="stHeader"] {{
+    background: transparent !important;
+    height: 3rem !important;
+}}
+
+/* App Canvas with Frosted Blurred Ambient Orbs */
+[data-testid="stAppViewContainer"] {{
+    background-color: var(--pg-bg) !important;
+    color: var(--pg-text) !important;
+    position: relative;
+}}
+[data-testid="stAppViewContainer"]::before {{
+    content: "";
+    position: fixed;
+    top: -12%;
+    left: 12%;
+    width: 48vw;
+    height: 48vw;
+    max-width: 680px;
+    max-height: 680px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--pg-orb-1) 0%, transparent 70%);
+    filter: blur(70px);
+    animation: ambientDrift 18s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}}
+[data-testid="stAppViewContainer"]::after {{
+    content: "";
+    position: fixed;
+    bottom: -15%;
+    right: 6%;
+    width: 44vw;
+    height: 44vw;
+    max-width: 620px;
+    max-height: 620px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--pg-orb-2) 0%, transparent 70%);
+    filter: blur(70px);
+    animation: ambientDrift 22s ease-in-out infinite reverse;
+    pointer-events: none;
+    z-index: 0;
+}}
+
+/* Sidebar Theme */
+[data-testid="stSidebar"] {{
+    background-color: var(--pg-sidebar-bg) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-right: 1px solid var(--pg-sidebar-border) !important;
+}}
+[data-testid="stSidebar"] * {{
+    color: var(--pg-text);
+}}
+
+/* Native Streamlit Text & Widget Contrast */
+[data-testid="stAppViewContainer"] p,
+[data-testid="stAppViewContainer"] label,
+[data-testid="stAppViewContainer"] .stMarkdown,
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3 {{
+    color: var(--pg-text);
+}}
+[data-testid="stCaptionContainer"] p {{
+    color: var(--pg-muted) !important;
+}}
+[data-testid="stExpander"] {{
+    background: var(--pg-surface-elem) !important;
+    border: 1px solid var(--pg-card-border) !important;
+    border-radius: 10px !important;
+}}
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {{
+    color: var(--pg-text) !important;
+}}
+[data-testid="stChatMessage"] {{
+    background: var(--pg-surface-elem) !important;
+    border: 1px solid var(--pg-card-border) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(12px);
+}}
+
+.block-container {{
+    padding-top: 2.75rem !important;
+    padding-bottom: 3rem !important;
+    max-width: 1280px;
+    position: relative;
+    z-index: 1;
+}}
+
+/* Animations */
+@keyframes ambientDrift {{
+    0%   {{ transform: translate(-4%, -4%) scale(1); }}
+    50%  {{ transform: translate(5%, 4%) scale(1.07); }}
+    100% {{ transform: translate(-4%, -4%) scale(1); }}
+}}
+
+@keyframes fadeInUp {{
+    from {{
+        opacity: 0;
+        transform: translateY(12px);
+    }}
+    to {{
+        opacity: 1;
+        transform: translateY(0);
+    }}
+}}
+
+@keyframes pulseDot {{
+    0%, 100% {{ transform: scale(1); opacity: 1; }}
+    50%      {{ transform: scale(1.35); opacity: 0.6; }}
+}}
+
+/* Hero & Custom Section Header */
+.pg-hero {{
+    position: relative;
+    overflow: hidden;
+    background: var(--pg-card-bg);
+    backdrop-filter: blur(var(--pg-card-blur));
+    -webkit-backdrop-filter: blur(var(--pg-card-blur));
+    border: 1px solid var(--pg-card-border);
+    border-top: 2px solid var(--pg-card-top);
+    box-shadow: var(--pg-card-shadow);
+    border-radius: 14px;
+    padding: 2rem 2.25rem;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}}
+.pg-brand-title {{
+    font-size: 1.95rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.5rem 0;
+    background: var(--pg-brand-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}}
+.pg-hero-sub {{
+    font-size: 0.98rem;
+    color: var(--pg-muted);
+    margin: 0;
+    line-height: 1.6;
+}}
+
+.pg-section-header {{
+    position: relative;
+    overflow: hidden;
+    background: var(--pg-card-bg);
+    backdrop-filter: blur(var(--pg-card-blur));
+    -webkit-backdrop-filter: blur(var(--pg-card-blur));
+    border: 1px solid var(--pg-card-border);
+    box-shadow: var(--pg-card-shadow);
+    border-radius: 12px;
+    padding: 1rem 1.35rem;
+    margin-bottom: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}}
+.pg-section-title {{
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    background: var(--pg-sec-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}}
+.pg-section-meta {{
+    font-size: 0.84rem;
+    color: var(--pg-muted);
+}}
+
+/* Glassmorphic KPI, Feature & Inconsistency Cards */
+.pg-kpi-card, .pg-feature-card, .pg-card {{
+    background: var(--pg-card-bg);
+    backdrop-filter: blur(var(--pg-card-blur));
+    -webkit-backdrop-filter: blur(var(--pg-card-blur));
+    border: 1px solid var(--pg-card-border);
+    border-top: 2px solid var(--pg-card-top);
+    box-shadow: var(--pg-card-shadow);
+    border-radius: 12px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}}
+.pg-kpi-card:hover, .pg-feature-card:hover, .pg-card:hover {{
+    transform: translateY(-3px);
+    border-color: var(--pg-card-hover-border);
+    box-shadow: var(--pg-card-hover-shadow);
+}}
+
+.pg-kpi-card {{
+    padding: 1rem 1.15rem;
+    animation: fadeInUp 0.42s cubic-bezier(0.4, 0, 0.2, 1) both;
+}}
+.pg-delay-1 {{ animation-delay: 0.05s; }}
+.pg-delay-2 {{ animation-delay: 0.10s; }}
+.pg-delay-3 {{ animation-delay: 0.15s; }}
+.pg-delay-4 {{ animation-delay: 0.20s; }}
+
+.pg-feature-card {{
+    padding: 1.25rem 1.35rem;
+    height: 100%;
+    animation: fadeInUp 0.42s cubic-bezier(0.4, 0, 0.2, 1) both;
+}}
+.pg-feature-title {{
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--pg-text);
+    margin: 0 0 0.45rem 0;
+}}
+.pg-feature-desc {{
+    font-size: 0.89rem;
+    color: var(--pg-muted);
+    margin: 0;
+    line-height: 1.55;
+}}
+
+.pg-kpi-label {{
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pg-muted);
+    margin-bottom: 0.35rem;
+}}
+.pg-kpi-value {{
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--pg-text);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}}
+.pg-kpi-sub {{
+    font-size: 0.79rem;
+    color: var(--pg-muted);
+    margin-top: 0.28rem;
+}}
+
+/* Inconsistency Cards */
+.pg-card {{
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+    animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}}
+
+.pg-badge {{
+    display: inline-block;
+    padding: 0.18rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    vertical-align: middle;
+}}
+.pg-badge-HIGH {{
+    background: var(--pg-high-bg);
+    color: var(--pg-high-text);
+    border: 1px solid var(--pg-high-border);
+}}
+.pg-badge-MEDIUM {{
+    background: var(--pg-med-bg);
+    color: var(--pg-med-text);
+    border: 1px solid var(--pg-med-border);
+}}
+.pg-badge-LOW {{
+    background: var(--pg-low-bg);
+    color: var(--pg-low-text);
+    border: 1px solid var(--pg-low-border);
+}}
+
+.pg-page-chip {{
+    display: inline-block;
+    padding: 0.14rem 0.55rem;
+    margin-right: 0.35rem;
+    margin-top: 0.25rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--pg-chip-bg);
+    color: var(--pg-chip-text);
+    border: 1px solid var(--pg-chip-border);
+}}
+
+.pg-inc-header {{
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}}
+.pg-inc-title {{
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--pg-text);
+}}
+.pg-inc-summary {{
+    font-size: 0.93rem;
+    color: var(--pg-text-secondary);
+    margin: 0.4rem 0 0.55rem 0;
+    line-height: 1.55;
+}}
+.pg-inc-note {{
+    font-size: 0.85rem;
+    color: var(--pg-muted);
+    background: var(--pg-note-bg);
+    border-left: 3px solid #2563EB;
+    padding: 0.55rem 0.8rem;
+    border-radius: 0 6px 6px 0;
+    margin-top: 0.6rem;
+    line-height: 1.45;
+}}
+.pg-val-list {{
+    margin: 0.55rem 0 0.2rem 1.15rem;
+    padding: 0;
+    font-size: 0.86rem;
+    color: var(--pg-text-secondary);
+}}
+.pg-val-list code {{
+    color: var(--pg-code-color);
+    font-weight: 600;
+}}
+.pg-muted-label {{
+    color: var(--pg-muted);
+    font-size: 0.8rem;
+}}
+.pg-inline-code {{
+    font-size: 0.8rem;
+    color: var(--pg-code-color);
+}}
+
+/* Sidebar Live Status Pill + Pulsing Dot */
+.pg-status-pill {{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}}
+.pg-status-gemini {{
+    background: var(--pg-gemini-bg);
+    color: var(--pg-gemini-text);
+    border: 1px solid var(--pg-gemini-border);
+}}
+.pg-status-local {{
+    background: var(--pg-local-bg);
+    color: var(--pg-local-text);
+    border: 1px solid var(--pg-local-border);
+}}
+.pg-dot {{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    animation: pulseDot 2s ease-in-out infinite;
+}}
+.pg-dot-green {{ background: #10B981; box-shadow: 0 0 6px #10B981; }}
+.pg-dot-amber {{ background: #F59E0B; box-shadow: 0 0 6px #F59E0B; }}
+
+/* Pill-styled Tabs & Polished Download Buttons */
+.stTabs [data-baseweb="tab-list"] {{
+    gap: 0.45rem;
+    background: var(--pg-tab-bg);
+    padding: 0.35rem;
+    border-radius: 12px;
+    border: 1px solid var(--pg-card-border);
+    backdrop-filter: blur(12px);
+}}
+.stTabs [data-baseweb="tab"] {{
+    border-radius: 8px;
+    padding: 0.45rem 0.95rem;
+    font-weight: 500;
+    color: var(--pg-muted);
+    transition: all 0.2s ease;
+}}
+.stTabs [aria-selected="true"] {{
+    background: var(--pg-tab-active-bg) !important;
+    color: var(--pg-tab-active-text) !important;
+    font-weight: 600;
+}}
+
+[data-testid="stDownloadButton"] button {{
+    border: 1px solid var(--pg-dl-border) !important;
+    background: var(--pg-dl-bg) !important;
+    color: var(--pg-dl-text) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}}
+[data-testid="stDownloadButton"] button:hover {{
+    transform: translateY(-2px);
+    border-color: var(--pg-card-hover-border) !important;
+    box-shadow: var(--pg-card-hover-shadow) !important;
+}}
+
+/* Primary Button Contrast in Both Light & Dark Modes */
+button[kind="primary"],
+[data-testid="stBaseButton-primary"] {{
+    background-color: #2563EB !important;
+    border: 1px solid #1D4ED8 !important;
+    color: #FFFFFF !important;
+}}
+button[kind="primary"] *,
+[data-testid="stBaseButton-primary"] * {{
+    color: #FFFFFF !important;
+}}
+button[kind="primary"]:hover,
+[data-testid="stBaseButton-primary"]:hover {{
+    background-color: #1D4ED8 !important;
+    border-color: #1E40AF !important;
+}}
+
+{dark_widget_overrides}
+</style>
+"""
+)
 
 upload_validation_error: str | None = None
 if uploaded_file is not None:
@@ -460,7 +859,7 @@ elif "active_pdf" in st.session_state:
         _set_active_pdf(prev_name, prev_bytes, force_local)
 
 if upload_validation_error:
-    st.warning(upload_validation_error, title="Invalid Upload")
+    _render_notice(upload_validation_error, kind="warning", title="Invalid Upload")
 
 
 # Landing State (no deck loaded yet)
@@ -517,9 +916,28 @@ if "active_pdf" not in st.session_state:
         )
 
     st.write("")
-    st.info(
-        "Upload a PDF pitch deck in the left sidebar or click **Load Sample Deck (NovaPulse AI)** to begin.",
-        title="Ready to analyze",
+    st.html(
+        """
+        <div class="pg-delay-4" style="
+            background: var(--pg-card-bg);
+            backdrop-filter: blur(var(--pg-card-blur));
+            -webkit-backdrop-filter: blur(var(--pg-card-blur));
+            border: 1px solid var(--pg-card-border);
+            border-left: 4px solid #2563EB;
+            box-shadow: var(--pg-card-shadow);
+            border-radius: 12px;
+            padding: 1.05rem 1.3rem;
+            animation: fadeInUp 0.42s cubic-bezier(0.4, 0, 0.2, 1) both;
+        ">
+            <div style="font-size: 0.98rem; font-weight: 600; color: var(--pg-text); margin-bottom: 0.25rem;">
+                Ready to analyze
+            </div>
+            <div style="font-size: 0.9rem; color: var(--pg-muted); line-height: 1.5;">
+                Upload a PDF pitch deck in the left sidebar or click
+                <strong style="color: var(--pg-text);">Load Sample Deck (NovaPulse AI)</strong> to begin.
+            </div>
+        </div>
+        """
     )
     st.stop()
 
@@ -538,14 +956,16 @@ if "analysis_bundle" not in st.session_state:
                 build_rag=True,
             )
     except PDFProcessingError:
-        st.error(
+        _render_notice(
             "The uploaded PDF could not be parsed. Please ensure it is a valid, uncorrupted PDF document.",
+            kind="error",
             title="PDF Processing Error",
         )
         st.stop()
     except Exception:
-        st.error(
+        _render_notice(
             "An unexpected error occurred while analyzing this document. Please try again or switch to local fallback mode.",
+            kind="error",
             title="Analysis Error",
         )
         st.stop()
@@ -565,7 +985,7 @@ st.html(
     f"""
     <div class="pg-section-header">
         <div class="pg-section-title">🛡️ Due Diligence Summary — {company_display}</div>
-        <div class="pg-section-meta">Document: <code>{file_display}</code> · {report.total_pages} slides</div>
+        <div class="pg-section-meta">Document: <code class="pg-inline-code">{file_display}</code> · {report.total_pages} slides</div>
     </div>
     """
 )
@@ -633,9 +1053,28 @@ with tab_inc:
     )
 
     if not report.inconsistencies:
-        st.success(
-            "All extracted financial and business metrics appear consistent across slides.",
-            title="No inconsistencies detected",
+        st.html(
+            """
+            <div style="
+                background: var(--pg-card-bg);
+                backdrop-filter: blur(var(--pg-card-blur));
+                -webkit-backdrop-filter: blur(var(--pg-card-blur));
+                border: 1px solid rgba(16, 185, 129, 0.35);
+                border-left: 4px solid #10B981;
+                box-shadow: var(--pg-card-shadow);
+                border-radius: 12px;
+                padding: 1.05rem 1.3rem;
+                margin-top: 0.35rem;
+                animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+            ">
+                <div style="font-size: 0.98rem; font-weight: 600; color: var(--pg-text); margin-bottom: 0.25rem;">
+                    ✅ No inconsistencies detected
+                </div>
+                <div style="font-size: 0.9rem; color: var(--pg-muted); line-height: 1.5;">
+                    All extracted financial and business metrics appear consistent across slides.
+                </div>
+            </div>
+            """
         )
     else:
         selected_severities = st.pills(
@@ -650,7 +1089,7 @@ with tab_inc:
         ]
 
         if not filtered_inc:
-            st.info("No findings match the selected severity filter.")
+            _render_notice("No findings match the selected severity filter.", kind="info")
         else:
             for idx, inc in enumerate(filtered_inc):
                 sev = html.escape(inc.severity)
@@ -673,14 +1112,14 @@ with tab_inc:
                         quote = html.escape(str(cv.get("supporting_text", "")))
                         items_html.append(
                             f'<li style="margin-bottom:0.25rem;">'
-                            f'<strong style="color:#E5E7EB;">Page {pg}</strong> · '
-                            f'<code style="color:#93C5FD;">{val}</code> '
-                            f'<span style="color:#9CA3AF;">({period})</span> — '
-                            f'<span style="color:#D1D5DB;">"{quote}"</span>'
+                            f"<strong>Page {pg}</strong> · "
+                            f"<code>{val}</code> "
+                            f'<span class="pg-muted-label">({period})</span> — '
+                            f'"{quote}"'
                             f"</li>"
                         )
                     values_rows = (
-                        '<ul style="margin:0.55rem 0 0.2rem 1.15rem; padding:0; font-size:0.86rem;">'
+                        '<ul class="pg-val-list">'
                         + "".join(items_html)
                         + "</ul>"
                     )
@@ -709,7 +1148,7 @@ with tab_metrics:
             st.caption(f"ℹ️ {html.escape(note)}")
 
     if not report.extraction.metrics:
-        st.warning("No structured metrics were extracted from this PDF.")
+        _render_notice("No structured metrics were extracted from this PDF.", kind="warning")
     else:
         all_categories = sorted({m.category for m in report.extraction.metrics})
         f1, f2 = st.columns([2, 2], vertical_alignment="bottom")
@@ -740,7 +1179,7 @@ with tab_metrics:
         ]
 
         if not filtered_metrics:
-            st.info("No metrics match the current search and category filters.")
+            _render_notice("No metrics match the current search and category filters.", kind="info")
         else:
             df = pd.DataFrame(
                 [
@@ -760,7 +1199,7 @@ with tab_metrics:
 # --- Tab 3: Ask PitchGuard (RAG Q&A) ---
 with tab_rag:
     if rag is None or not rag.chunks:
-        st.warning("No text chunks were indexed in FAISS for this document.")
+        _render_notice("No text chunks were indexed in FAISS for this document.", kind="warning")
     else:
         st.caption(
             f"Indexed **{len(rag.chunks)}** slide chunks into FAISS (`{html.escape(rag.embedder.active_provider)}`)."
@@ -785,18 +1224,26 @@ with tab_rag:
                 f'<span class="pg-page-chip">Page {p}</span>' for p in pages
             )
             st.html(
-                f'<div style="margin-top:0.35rem;"><span style="color:#9CA3AF; font-size:0.8rem;">Sources:</span> {chips}</div>'
+                f'<div style="margin-top:0.35rem;"><span class="pg-muted-label">Sources:</span> {chips}</div>'
             )
             with st.expander("Inspect retrieved slide excerpts"):
                 for src in sources:
                     st.markdown(
                         f"**Page {int(src.source_page)}** · Chunk #{int(src.chunk_id)} · Similarity `{src.score:.4f}`"
                     )
-                    st.text(src.text)
+                    st.html(
+                        f'<pre class="pg-slide-pre" style="background: var(--pg-surface-subtle); color: var(--pg-text); '
+                        f'white-space: pre-wrap; font-family: ui-monospace, monospace; padding: 0.85rem 1rem; '
+                        f'border-radius: 10px; border: 1px solid var(--pg-card-border); margin: 0.35rem 0 0.75rem 0;">'
+                        f'{html.escape(src.text)}</pre>'
+                    )
 
         for msg in st.session_state["chat_history"]:
             with st.chat_message(msg["role"]):
-                st.text(msg["content"]) if msg["role"] == "user" else st.markdown(msg["content"])
+                if msg["role"] == "user":
+                    st.text(msg["content"])
+                else:
+                    st.markdown(msg["content"])
                 if msg["role"] == "assistant" and msg.get("sources"):
                     _render_sources(msg["sources"])
 
@@ -810,9 +1257,10 @@ with tab_rag:
             with st.chat_message("user"):
                 st.text(active_question)
 
-            ans = rag.answer_question(
-                active_question, force_local=active_force_local
-            )
+            with st.spinner("Searching pitch deck slides..."):
+                ans = rag.answer_question(
+                    active_question, force_local=active_force_local
+                )
             st.session_state["chat_history"].append(
                 {
                     "role": "assistant",
@@ -821,6 +1269,13 @@ with tab_rag:
                     "mode": ans.answer_mode,
                 }
             )
+            st.html(
+                f'<div style="background: var(--pg-card-bg); border: 1px solid var(--pg-card-border); '
+                f'border-left: 3px solid #10B981; border-radius: 8px; padding: 0.5rem 0.85rem; '
+                f'margin: 0.35rem 0; font-size: 0.85rem; color: var(--pg-text);">'
+                f'<strong>Answered:</strong> {html.escape(active_question)}</div>'
+            )
+            st.toast("Answer ready below", icon="✅")
             with st.chat_message("assistant"):
                 st.markdown(ans.answer)
                 _render_sources(ans.sources)
@@ -851,7 +1306,7 @@ with tab_viewer:
     st.divider()
     st.subheader("Page-by-Page Extracted Slide Text")
     for warn in report.document_warnings:
-        st.warning(warn)
+        _render_notice(warn, kind="warning")
 
     for page in document.pages:
         ocr_badge = " · [OCR]" if page.is_scanned_ocr else ""
@@ -860,4 +1315,10 @@ with tab_viewer:
         ):
             if page.ocr_note:
                 st.caption(page.ocr_note)
-            st.text(page.text or "(No text extracted)")
+            safe_text = html.escape(page.text or "(No text extracted)")
+            st.html(
+                f'<pre class="pg-slide-pre" style="background: var(--pg-surface-subtle); color: var(--pg-text); '
+                f'white-space: pre-wrap; font-family: ui-monospace, monospace; padding: 1rem; '
+                f'border-radius: 10px; border: 1px solid var(--pg-card-border); margin: 0;">'
+                f'{safe_text}</pre>'
+            )

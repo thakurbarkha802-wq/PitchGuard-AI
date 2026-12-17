@@ -63,3 +63,19 @@ def test_blank_page_triggers_ocr_warning_when_unavailable() -> None:
     assert doc.total_pages == 1
     assert doc.pages[0].page_number == 1
     assert doc.warnings
+
+
+def test_spaced_out_designed_pdf_text_is_normalized() -> None:
+    pdf_bytes = _make_pdf_bytes(
+        [
+            "A I - P O W E R E D\nD E V E L O P\nR E Q U I R E M E N T S :\n"
+            "We are raising $3.0M for a new enterprise platform."
+        ]
+    )
+    doc = extract_pdf_pages(pdf_bytes, filename="designed.pdf", enable_ocr=False)
+    text = doc.pages[0].text
+
+    assert "AI-POWERED" in text
+    assert "DEVELOP" in text
+    assert "REQUIREMENTS" in text
+    assert "We are raising $3.0M for a new enterprise platform." in text
